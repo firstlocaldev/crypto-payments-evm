@@ -1,0 +1,40 @@
+{
+  "name": "crypto-payments-evm",
+  "version": "0.2.0",
+  "description": "Accept USDT on Polygon and BSC: one address per payment, derived from an xpub. No private keys.",
+  "main": "src/index.js",
+  "types": "index.d.ts",
+  "files": [
+    "src",
+    "index.d.ts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "author": "firstlocaldev",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\"",
+    "test:pg": "node scripts/test-pg.js",
+    "test:types": "tsc -p tests/types/tsconfig.json"
+  },
+  "overrides": {
+    "ws": "^8.23.0"
+  },
+  "dependencies": {
+    "ethers": "^6.17.0"
+  },
+  "peerDependencies": {
+    "sequelize": "^6.37.3"
+  },
+  "devDependencies": {
+    "embedded-postgres": "^17.5.0-beta.15",
+    "pg": "^8.23.1",
+    "sequelize": "^6.37.3",
+    "sqlite3": "^5.1.7",
+    "typescript": "^7.0.2"
+  }
+}
