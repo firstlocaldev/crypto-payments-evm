@@ -163,6 +163,6 @@ The tests use SQLite or Postgres and a fake blockchain (blocks, block times, Tra
 
 Need a Telegram bot or a crypto checkout built for your project? Contact me:
 
-<!-- CONTACT -->
+Telegram: [@firstlocaldev](https://t.me/firstlocaldev) · Channel: [@firstlocal](https://t.me/firstlocal)
 
 MIT, firstlocaldev.
