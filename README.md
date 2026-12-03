@@ -169,6 +169,10 @@ npm run test:types # the public types compile
 
 The tests use SQLite or Postgres and a fake blockchain (blocks, block times, Transfer logs) plus scripted fake RPC providers, no network. The behaviour and the abuse cases are listed in `tests/spec/payments.md`.
 
+## Origin
+
+Extracted from a subscription service I have been building and running since October 2026, then made standalone and covered by its own tests.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
