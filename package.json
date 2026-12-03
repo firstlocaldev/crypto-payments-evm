@@ -12,6 +12,14 @@
     "LICENSE"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/firstlocaldev/crypto-payments-evm.git"
+  },
+  "homepage": "https://github.com/firstlocaldev/crypto-payments-evm#readme",
+  "bugs": {
+    "url": "https://github.com/firstlocaldev/crypto-payments-evm/issues"
+  },
   "author": "firstlocaldev",
   "engines": {
     "node": ">=18"

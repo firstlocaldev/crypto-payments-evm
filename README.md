@@ -1,11 +1,23 @@
 # crypto-payments-evm
 
+[![CI](https://github.com/firstlocaldev/crypto-payments-evm/actions/workflows/test.yml/badge.svg)](https://github.com/firstlocaldev/crypto-payments-evm/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![version](https://img.shields.io/badge/version-0.2.0-informational)
+
 Accepts USDT on Polygon and BSC without any payment provider: every payment gets its own deposit address, derived from your **xpub** (public key only, no private key on the server).
 The module watches the token `Transfer` events to that address, credits a payment exactly once and calls your `onPaid` function.
 It knows nothing about your products or users: you pass an owner id, an amount and free-form `meta`.
 
-Privacy-first and self-hosted: no payment provider, no KYC, no third-party account to get frozen. Your server holds only a public key, so it cannot lose or leak the money.
-Part of a small set of building blocks for Telegram bots; see also `telegram-crypto-subscriptions` (this module wired to a bot).
+No payment provider, no KYC, no outside account that can be frozen. The server holds only a public key, so a server breach cannot move the funds.
+The same code is used inside `telegram-crypto-subscriptions`, where it is wired to a bot.
+
+## Install
+
+```sh
+npm install ethers sequelize github:firstlocaldev/crypto-payments-evm
+```
+
+Create the xpub from your wallet at account level `m/44'/60'/0'` and keep the seed offline.
 
 ## Quick start
 
@@ -86,8 +98,6 @@ TypeScript types come with the package (`index.d.ts`).
 
 Errors are `PaymentError` with `status` (400/404/429) and `code`: `INVALID_AMOUNT`, `AMOUNT_TOO_LARGE`, `INVALID_OWNER`, `INVALID_META`, `UNSUPPORTED_NETWORK_TOKEN`, `TOO_MANY_PENDING`, `TOO_MANY_PAYMENTS_TODAY`, `NOT_FOUND`, `CHAIN_UNAVAILABLE` (503), `PAYMENT_EXPIRED` (409), `INVALID_BLOCK` (400), `ALREADY_PAID` (409), `PAYMENT_BUSY` (409).
 
-Install: `npm install ethers sequelize`, then copy this folder into your project. Create the xpub from your wallet at account level `m/44'/60'/0'` and keep the seed offline.
-
 ## Limits
 
 - Polling, not push: a payment is credited by the first poll after the Transfer is buried under `confirmations` blocks (Polygon about 2 min, BSC about 45 s).
@@ -159,10 +169,6 @@ npm run test:types # the public types compile
 
 The tests use SQLite or Postgres and a fake blockchain (blocks, block times, Transfer logs) plus scripted fake RPC providers, no network. The behaviour and the abuse cases are listed in `tests/spec/payments.md`.
 
-## Need a bot like this?
+## License
 
-Need a Telegram bot or a crypto checkout built for your project? Contact me:
-
-Telegram: [@firstlocaldev](https://t.me/firstlocaldev) · Channel: [@firstlocal](https://t.me/firstlocal)
-
-MIT, firstlocaldev.
+MIT, see [LICENSE](LICENSE).
